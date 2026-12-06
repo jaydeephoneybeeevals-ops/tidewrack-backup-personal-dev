@@ -1,52 +1,38 @@
 {
-  "ending_believer_trust_quiet": {
+  "ending_believer_trust": {
     "speaker": "",
     "text": "The light answers in Edith’s rhythm. Her account was true; she was not alone out there. You leave her words open beside the lamp, vindicated at last.",
-    "next": "epilogue_quiet"
-  },
-  "ending_believer_trust_tom": {
-    "speaker": "",
-    "text": "The light answers in Edith’s rhythm. Her account was true; she was not alone out there. You leave her words open beside the lamp, vindicated at last.",
-    "next": "epilogue_tom"
-  },
-  "ending_believer_doubt_quiet": {
-    "speaker": "",
-    "text": "The light answers. Whatever Edith understood, you cannot trust every word she left behind. Still, something beyond the rocks is there, and it keeps your rhythm.",
-    "next": "epilogue_quiet"
-  },
-  "ending_believer_doubt_tom": {
-    "speaker": "",
-    "text": "The light answers. Whatever Edith understood, you cannot trust every word she left behind. Still, something beyond the rocks is there, and it keeps your rhythm.",
-    "next": "epilogue_tom"
-  },
-  "ending_skeptic_doubt_quiet": {
-    "speaker": "",
-    "text": "The light breaks through the fog once, then fades. A distant vessel, a trick of weather, a keeper too long alone: you can explain what Edith saw without the impossible.",
-    "next": "epilogue_quiet"
-  },
-  "ending_skeptic_doubt_tom": {
-    "speaker": "",
-    "text": "The light breaks through the fog once, then fades. A distant vessel, a trick of weather, a keeper too long alone: you can explain what Edith saw without the impossible.",
-    "next": "epilogue_tom"
-  },
-  "ending_skeptic_trust_quiet": {
-    "speaker": "",
-    "text": "You trust Edith to have written what she saw, though the cause remains beyond you. You keep the lamp burning for her and for whatever may yet return.",
-    "next": "epilogue_quiet"
-  },
-  "ending_skeptic_trust_tom": {
-    "speaker": "",
-    "text": "You trust Edith to have written what she saw, though the cause remains beyond you. You keep the lamp burning for her and for whatever may yet return.",
-    "next": "epilogue_tom"
-  },
-  "epilogue_tom": {
-    "speaker": "",
-    "text": "On the mainland, Tom has heard your voice. You leave the radio on beside the open log.",
+    "epilogue": {
+      "tom": "On the mainland, Tom has heard your voice. You leave the radio on beside the open log.",
+      "quiet": "The radio is silent. You leave the open log beside the lamp."
+    },
     "next": null
   },
-  "epilogue_quiet": {
+  "ending_believer_doubt": {
     "speaker": "",
-    "text": "The radio is silent. You leave the open log beside the lamp.",
+    "text": "The light answers. Whatever Edith understood, you cannot trust every word she left behind. Still, something beyond the rocks is there, and it keeps your rhythm.",
+    "epilogue": {
+      "tom": "On the mainland, Tom has heard your voice. You leave the radio on beside the open log.",
+      "quiet": "The radio is silent. You leave the open log beside the lamp."
+    },
+    "next": null
+  },
+  "ending_skeptic_trust": {
+    "speaker": "",
+    "text": "You trust Edith to have written what she saw, though the cause remains beyond you. You keep the lamp burning for her and for whatever may yet return.",
+    "epilogue": {
+      "tom": "On the mainland, Tom has heard your voice. You leave the radio on beside the open log.",
+      "quiet": "The radio is silent. You leave the open log beside the lamp."
+    },
+    "next": null
+  },
+  "ending_skeptic_doubt": {
+    "speaker": "",
+    "text": "The light breaks through the fog once, then fades. A distant vessel, a trick of weather, a keeper too long alone: you can explain what Edith saw without the impossible.",
+    "epilogue": {
+      "tom": "On the mainland, Tom has heard your voice. You leave the radio on beside the open log.",
+      "quiet": "The radio is silent. You leave the open log beside the lamp."
+    },
     "next": null
   }
 }

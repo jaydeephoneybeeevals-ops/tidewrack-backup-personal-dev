@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check ending graph routing data and rereading the logbook."""
+"""Check terminal outcome graph data and rereading the logbook."""
 import json
 from pathlib import Path
 import unittest
@@ -7,17 +7,17 @@ import unittest
 ROOT = Path(__file__).resolve().parent.parent
 
 class EndingsTest(unittest.TestCase):
-    def test_all_routes_and_contact_only_changes_epilogue(self):
+    def test_four_terminal_outcomes_and_epilogue_variants(self):
         graph = json.loads((ROOT / 'data/dialogue/endings.json').read_text())
-        for belief in ('believer', 'skeptic'):
-            for trust in ('trust', 'doubt'):
-                quiet = graph[f'ending_{belief}_{trust}_quiet']
-                tom = graph[f'ending_{belief}_{trust}_tom']
-                self.assertEqual(quiet['text'], tom['text'])
-                self.assertEqual(quiet['next'], 'epilogue_quiet')
-                self.assertEqual(tom['next'], 'epilogue_tom')
-                self.assertIsNone(graph[quiet['next']]['next'])
-                self.assertIsNone(graph[tom['next']]['next'])
+        expected = {f'ending_{belief}_{trust}' for belief in ('believer', 'skeptic') for trust in ('trust', 'doubt')}
+        self.assertEqual(set(graph), expected)
+        for node in graph.values():
+            self.assertIsNone(node['next'])
+            self.assertTrue(node['text'])
+            self.assertEqual(set(node['epilogue']), {'tom', 'quiet'})
+            self.assertTrue(node['epilogue']['tom'])
+            self.assertTrue(node['epilogue']['quiet'])
+            self.assertNotEqual(node['epilogue']['tom'], node['epilogue']['quiet'])
 
     def test_rereading_replaces_belief(self):
         graph = json.loads((ROOT / 'data/dialogue/keeper_intro.json').read_text())

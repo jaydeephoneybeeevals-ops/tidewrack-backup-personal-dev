@@ -21,10 +21,9 @@ from pathlib import Path
 
 # Entry-point node ids the game starts graphs from (see scripts/game.gd).
 KNOWN_ENTRIES = {"logbook", "radio", "door", "start"} | {
-    f"ending_{belief}_{trust}_{contact}"
+    f"ending_{belief}_{trust}"
     for belief in ("believer", "skeptic")
     for trust in ("trust", "doubt")
-    for contact in ("tom", "quiet")
 }
 
 ROOT = Path(__file__).resolve().parent.parent

@@ -39,8 +39,7 @@ func start_ending() -> bool:
 		return false
 	var belief := "believer" if believer else "skeptic"
 	var trust := "trust" if bool(GameState.get_flag("trusted_edith")) else "doubt"
-	var contact := "tom" if bool(GameState.get_flag("radioed_tom", false)) else "quiet"
-	return start("res://data/dialogue/endings.json", "ending_%s_%s_%s" % [belief, trust, contact])
+	return start("res://data/dialogue/endings.json", "ending_%s_%s" % [belief, trust])
 
 
 ## Advance a linear node (no choices). Ignored while choices are pending.
@@ -82,9 +81,14 @@ func _goto(id: String) -> void:
 	_current_id = id
 	var node: Dictionary = _graph[id]
 	_apply_flags(node.get("set_flag", {}))
+	var text := str(node.get("text", ""))
+	var epilogue: Dictionary = node.get("epilogue", {})
+	if not epilogue.is_empty():
+		var contact := "tom" if bool(GameState.get_flag("radioed_tom", false)) else "quiet"
+		text += "\n\n" + str(epilogue.get(contact, ""))
 	line_shown.emit(
 		str(node.get("speaker", "")),
-		str(node.get("text", "")),
+		text,
 		node.get("choices", [])
 	)
 
