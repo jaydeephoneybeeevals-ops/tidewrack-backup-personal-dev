@@ -30,6 +30,19 @@ func start(path: String, start_id: String = "start") -> bool:
 	return true
 
 
+## Call when the final scene is ready; reject incomplete or contradictory state.
+func start_ending() -> bool:
+	var believer := bool(GameState.get_flag("believer", false))
+	var skeptic := bool(GameState.get_flag("skeptic", false))
+	if believer == skeptic or not GameState.flags.has("trusted_edith"):
+		push_error("DialogueManager: ending requires one belief and a trust choice.")
+		return false
+	var belief := "believer" if believer else "skeptic"
+	var trust := "trust" if bool(GameState.get_flag("trusted_edith")) else "doubt"
+	var contact := "tom" if bool(GameState.get_flag("radioed_tom", false)) else "quiet"
+	return start("res://data/dialogue/endings.json", "ending_%s_%s_%s" % [belief, trust, contact])
+
+
 ## Advance a linear node (no choices). Ignored while choices are pending.
 func advance() -> void:
 	if not is_active:

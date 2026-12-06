@@ -6,7 +6,7 @@ Checks, for every data/dialogue/*.json file:
   - each node is either a linear node ("next": id|null) or a choice node
     ("choices": [{text, next, set_flag?}]) — not neither, not both
   - every referenced target id exists
-  - at least one terminal (next == null) is reachable from an entry point
+  - at least one terminal (next == null) exists in the graph
   - reports orphan nodes (unreachable from any known entry) as warnings
 
 Exit code 0 = all valid, 1 = at least one error.
@@ -20,7 +20,12 @@ import sys
 from pathlib import Path
 
 # Entry-point node ids the game starts graphs from (see scripts/game.gd).
-KNOWN_ENTRIES = {"logbook", "radio", "door", "start"}
+KNOWN_ENTRIES = {"logbook", "radio", "door", "start"} | {
+    f"ending_{belief}_{trust}_{contact}"
+    for belief in ("believer", "skeptic")
+    for trust in ("trust", "doubt")
+    for contact in ("tom", "quiet")
+}
 
 ROOT = Path(__file__).resolve().parent.parent
 DIALOGUE_DIR = ROOT / "data" / "dialogue"
@@ -116,7 +121,24 @@ def main() -> int:
         all_errors += errs
         all_warnings += warns
         status = "OK" if not errs else "FAIL"
-        print(f"[{status}] {path.relative_to(ROOT)}  ({len(json.loads(path.read_text()))} nodes)")
+        try:
+            graph = json.loads(path.read_text())
+            flags = set()
+            if isinstance(graph, dict):
+                for node in graph.values():
+                    if not isinstance(node, dict):
+                        continue
+                    flag_sets = [node.get("set_flag", {})]
+                    choices = node.get("choices", [])
+                    if isinstance(choices, list):
+                        flag_sets.extend(c.get("set_flag", {}) for c in choices if isinstance(c, dict))
+                    for flag_set in flag_sets:
+                        if isinstance(flag_set, dict):
+                            flags.update(flag_set)
+            print(f"[{status}] {path.relative_to(ROOT)}  ({len(graph)} nodes)")
+            print(f"  flags written: {', '.join(sorted(flags)) if flags else '(none)'}")
+        except (json.JSONDecodeError, TypeError):
+            print(f"[{status}] {path.relative_to(ROOT)}")
 
     for w in all_warnings:
         print(f"  warning: {w}")
